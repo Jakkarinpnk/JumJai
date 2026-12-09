@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* โทนของ JumJai: พื้นขาวอมฟ้า, น้ำเงินโลโก้เป็นสีหลัก, ทองของเหรียญใช้เฉพาะ "ใกล้ครบกำหนด" */
+@theme {
+  --font-sans: "Anuphan", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #f4f7fb;
+  --color-surface: #ffffff;
+  --color-raised: #eaf0f7;
+  --color-line: rgb(15 29 51 / 0.08);
+
+  --color-ink: #0f1d33;
+  --color-ink-2: #44526a;
+  --color-ink-3: #66728a;
+
+  --color-brand: #1e63c8;
+  --color-brand-strong: #174f9f;
+  --color-brand-soft: #e6effb;
+
+  --color-coin: #f5b91e;
+  --color-coin-soft: #fff4d1;
+  --color-coin-ink: #7a5000;
+
+  --color-danger: #c4320a;
+  --color-danger-soft: #fdecea;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-rise: rise 360ms var(--ease-out) both;
+  --animate-fade: fade 200ms var(--ease-out) both;
+  --animate-sheet: sheet 320ms var(--ease-out) both;
+  --animate-stamp: stamp 280ms var(--ease-out) both;
+  --animate-pop: pop 260ms var(--ease-out) both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes sheet {
+    from { transform: translateY(100%); }
+    to { transform: none; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes stamp {
+    from { opacity: 0; transform: scale(1.25) rotate(-14deg); }
+    to { opacity: 1; transform: scale(1) rotate(-8deg); }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-size: 15px;
+    line-height: 22px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
